@@ -1,95 +1,48 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
 
-export default function Home() {
+import CityList from '@/components/CityList/CityList';
+import AddCityForm from '@/components/AddCityForm/AddCityForm';
+import ThemeToggle from '@/components/ThemeToggle/ThemeToggle';
+import styles from './home.module.scss';
+import {Sun, Cloud, CloudRain} from "lucide-react";
+
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main className={styles.main}>
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div className={styles.headerTop}>
+            <div className={styles.weatherIcons}>
+              <Sun size={40} className={`${styles.icon} ${styles.sun} weather-float`} style={{ animationDelay: "0s" }} />
+              <Cloud className={`${styles.icon} ${styles.cloud} weather-float`} style={{ animationDelay: "1s" }} />
+              <CloudRain className={`${styles.icon} ${styles.rain} weather-float`} style={{ animationDelay: "2s" }} />
+            </div>
+          </div>
+          <h1 className={styles.title}>Погода у містах</h1>
+          <p className={styles.subtitle}>
+            Відстежуйте погодні умови у ваших улюблених містах з красивими графіками та детальними прогнозами
+          </p>
+        </header>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+        <div className={styles.content}>
+        <section className={`${styles.section} fade-in-up`}>
+            <h2 className={styles.sectionTitle}>
+              <div className={styles.accent}></div>
+              Додати нове місто
+            </h2>
+            <AddCityForm />
+          </section>
+          
+          <section className={`${styles.section} fade-in-up`} style={{ animationDelay: "0.2s" }}>
+            <h2 className={styles.sectionTitle}>
+              <div className={styles.accent}></div>
+              Ваші міста
+            </h2>
+            <CityList />
+          </section>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+      <ThemeToggle />
+    </main>
   );
 }

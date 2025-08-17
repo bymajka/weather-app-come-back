@@ -1,0 +1,33 @@
+.weatherIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  &.sun {
+    color: #fbbf24;
+  }
+  
+  &.cloud {
+    color: #60a5fa;
+  }
+  
+  &.rain {
+    color: #2563eb;
+  }
+  
+  &.snow {
+    color: #93c5fd;
+  }
+  
+  &.thunder {
+    color: #a855f7;
+  }
+  
+  &.fog {
+    color: #9ca3af;
+  }
+  
+  &.default {
+    color: #9ca3af;
+  }
+}
